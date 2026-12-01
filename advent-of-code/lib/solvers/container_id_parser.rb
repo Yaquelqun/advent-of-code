@@ -8,8 +8,8 @@ module Solvers
 
     def initialize(endpoint: "day_1")
       @container_ids = Helpers::InputParser.new(endpoint:)
-                                           .parse_data
-                                           .map(&:to_i)
+                                   .parse_data
+                                   .map(&:to_i)
     end
 
     def solve
@@ -17,10 +17,15 @@ module Solvers
       puts "parts2: #{solve_part2}"
     end
 
-    def solve_part1; end
+    def solve_part1
+      container_ids.tally.to_a
+                   .sort_by(&:last).reverse
+                   .first(3).map(&:first)
+                   .inject(&:*)
+    end
 
     def solve_part2
-      "done2"
+      'done2'
     end
   end
 end
