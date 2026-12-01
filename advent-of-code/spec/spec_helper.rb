@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "advent_of_code_Pouet"
+require "advent_of_code_2026"
 
 ENV['RUBY_ENV'] = 'test'
 RSpec.configure do |config|

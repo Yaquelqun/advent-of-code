@@ -4,7 +4,7 @@
 Dir["./lib/solvers/*.rb"].each { |file| require file }
 Dir["./lib/helpers/*.rb"].each { |file| require file }
 
-module AdventOfCodePouet
+module AdventOfCode2026
   # contains all solvers classes and define methods to access them
   class SolversDictionary
     SOLVER_CLASSES = {
