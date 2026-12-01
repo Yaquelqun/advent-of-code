@@ -14,10 +14,10 @@ RSpec.describe Solvers::ContainerIdParser do
 
   describe "#solve_part2" do
     subject { described_class.new(endpoint:).solve_part2 }
-    let(:endpoint) { "template_input" }
+    let(:endpoint) { "day_1_test" }
 
-    xit "returns the right result" do
-      expect(subject).to eql "done2"
+    it "returns the right result" do
+      expect(subject).to eql 193050
     end
   end
 end

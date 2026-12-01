@@ -18,14 +18,21 @@ module Solvers
     end
 
     def solve_part1
-      container_ids.tally.to_a
-                   .sort_by(&:last).reverse
-                   .first(3).map(&:first)
-                   .inject(&:*)
+      sorted_containers.last(3)
+                       .inject(&:*)
     end
 
     def solve_part2
-      'done2'
+      sorted_containers.first(3)
+                       .inject(&:*)
+    end
+
+    private
+
+    def sorted_containers
+      @sorted_containers ||= container_ids.tally.to_a # gives an array of arrays with [container_id, number_of_appearances]
+                                          .sort_by(&:last) # sort by appearance number
+                                          .map(&:first) # keep only the container ids
     end
   end
 end
