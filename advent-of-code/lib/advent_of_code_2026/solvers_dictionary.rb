@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-
 Dir["./lib/solvers/*.rb"].each { |file| require file }
 Dir["./lib/helpers/*.rb"].each { |file| require file }
 

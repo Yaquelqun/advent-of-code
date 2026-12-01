@@ -3,7 +3,6 @@
 # Day1 solver
 module Solvers
   class TemplateSolver
-
     def initialize(endpoint: "template_input")
       @steps = Helpers::InputParser.new(endpoint:)
                                    .parse_data
@@ -15,11 +14,11 @@ module Solvers
     end
 
     def solve_part1
-      'done1'
+      "done1"
     end
 
     def solve_part2
-      'done2'
+      "done2"
     end
   end
 end
