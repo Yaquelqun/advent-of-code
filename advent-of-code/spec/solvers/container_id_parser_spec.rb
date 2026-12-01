@@ -17,7 +17,7 @@ RSpec.describe Solvers::ContainerIdParser do
     let(:endpoint) { "day_1_test" }
 
     it "returns the right result" do
-      expect(subject).to eql 193050
+      expect(subject).to eql 193_050
     end
   end
 end

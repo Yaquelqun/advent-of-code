@@ -1,15 +1,16 @@
 # frozen_string_literal: true
 
-# Day1 solver: List contains a bunch of container ids.
-# Part1: Find the most common containers and multiply their ids
 module Solvers
+  # Day1 solver: List contains a bunch of container ids.
+  # Part1: Find the most common containers and multiply their ids
+  # Part2: Find the least common containers and multiply their ids
   class ContainerIdParser
     attr_reader :container_ids
 
     def initialize(endpoint: "day_1")
       @container_ids = Helpers::InputParser.new(endpoint:)
-                                   .parse_data
-                                   .map(&:to_i)
+                                           .parse_data
+                                           .map(&:to_i)
     end
 
     def solve
