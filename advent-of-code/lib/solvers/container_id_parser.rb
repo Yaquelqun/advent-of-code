@@ -31,7 +31,7 @@ module Solvers
     private
 
     def sorted_containers
-      @sorted_containers ||= container_ids.tally.to_a # gives an array of arrays with [container_id, number_of_appearances]
+      @sorted_containers ||= container_ids.tally.to_a # returns an array of [container_id, number_of_appearances]
                                           .sort_by(&:last) # sort by appearance number
                                           .map(&:first) # keep only the container ids
     end

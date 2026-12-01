@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# Day1 solver
 module Solvers
+  # Template solver, to be copy pasted each day
   class TemplateSolver
     def initialize(endpoint: "template_input")
       @steps = Helpers::InputParser.new(endpoint:)
