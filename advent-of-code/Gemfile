@@ -2,7 +2,7 @@
 
 source "https://rubygems.org"
 
-gem "byebug", "~> 12.0"
-gem "rake", "~> 13.3"
-gem "rspec", "~> 3.0"
-gem "rubocop", "~> 1.81.7"
+gem "byebug"
+gem "rake"
+gem "rspec"
+gem "rubocop"

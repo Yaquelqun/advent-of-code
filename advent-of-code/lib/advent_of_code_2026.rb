@@ -8,7 +8,7 @@ module AdventOfCode2026
   class Error < StandardError; end
 
   def self.run
-    return puts "You checked out from the template, good luck for this year ^^" if name.include? "2026"
+    return puts "You checked out from the template, good luck for this year ^^" if name.include? "Pouet"
 
     puts "Advent of Code 2026"
     puts "what day do you want the solution to ?"
