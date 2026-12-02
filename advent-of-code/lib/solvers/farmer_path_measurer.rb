@@ -40,7 +40,8 @@ module Solvers
       end
 
       # There's probably an easier way to compute the distance
-      # for the optimal program, but hey
+      # for the optimal program, but hey i already did that work
+      # and it's reasonably fast so why bother
       measurer.distance(program: new_program)
     end
   end
