@@ -4,8 +4,8 @@ require "spec_helper"
 
 RSpec.describe Solvers::FarmerPathMeasurer do
   describe "#solve_part1" do
-    subject {  }
-    
+    subject {}
+
     { "obbvb" => 16, "roygbv" => 11,
       "vbgyor" => 30, "vvvvvv" => 35 }.each do |code, result|
       it "returns the right result for code #{code}" do
