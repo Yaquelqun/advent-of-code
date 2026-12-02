@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Helpers
   # Helper class for the FarmerPathMeasurer
   # that takes care of measuring a given program
