@@ -2,10 +2,15 @@
 
 module Solvers
   # Template solver, to be copy pasted each day
-  class TemplateSolver
-    def initialize(endpoint: "template_input")
-      @steps = Helpers::InputParser.new(endpoint:)
-                                   .parse_data
+  class FarmerPathMeasurer
+    PATH = ['r', 'o', 'y', 'g', 'b', 'v']
+    PATH_SIZE = 6
+
+    attr_reader :steps
+
+    def initialize(endpoint: "day_2", input: nil)
+      @steps = input || Helpers::InputParser.new(endpoint:).parse_data.first
+      @steps = @steps.split("")
     end
 
     def solve
@@ -14,7 +19,17 @@ module Solvers
     end
 
     def solve_part1
-      "done1"
+      current_position = 0
+      steps.reduce(0) do |result, step|
+        new_position = PATH.index(step)
+        distance = if new_position > current_position
+          new_position - current_position
+        else
+          PATH_SIZE - (current_position - new_position)
+        end
+        current_position = new_position
+        result + distance
+      end
     end
 
     def solve_part2

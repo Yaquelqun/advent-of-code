@@ -7,7 +7,8 @@ module AdventOfCode2026
   # contains all solvers classes and define methods to access them
   class SolversDictionary
     SOLVER_CLASSES = {
-      1 => ::Solvers::ContainerIdParser
+      1 => ::Solvers::ContainerIdParser,
+      2 => ::Solvers::FarmerPathMeasurer
     }.freeze
 
     MAX_DAYS = SOLVER_CLASSES.count
