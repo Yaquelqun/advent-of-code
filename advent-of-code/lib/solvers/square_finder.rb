@@ -12,8 +12,8 @@ module Solvers
     end
 
     def solve
-      puts "parts1: #{solve_part1}"
-      puts "parts2: #{solve_part2}"
+      puts "parts1: #{solve_part1}" # 387
+      puts "parts2: #{solve_part2}" # 1916
     end
 
     def solve_part1
