@@ -28,7 +28,22 @@ module Solvers
     end
 
     def solve_part2
-      "done2"
+      potential_squares = []
+
+      tree_positions = []
+      tree_map.each_with_index do |row, row_number|
+        row_tree_positions = row.each_index.select { row[_1] == "#" } # find all trees
+        tree_positions << row_tree_positions
+        potential_squares += compute_all_potential_squares(row_tree_positions.dup, row_number)
+      end
+
+      tree_positions.each_with_index do |cols, row|
+        cols.each do |column|
+          potential_squares += compute_all_potential_squares_but_rotated_for_position(row, column, tree_positions)
+        end
+      end
+
+      potential_squares.count { valid_square?(_1) }
     end
 
     private
@@ -43,6 +58,32 @@ module Solvers
         result << [[row_number, origin], [row_number, next_corner], [second_row, origin], [second_row, next_corner]]
       end
       result += compute_all_potential_squares(tree_positions, row_number)
+    end
+
+    def compute_all_potential_squares_but_rotated_for_position(row, column, tree_positions)
+      return [] if row.zero?
+
+      # if row,col is the fist corner, we look for any tree to the top right ('cause the non rotated squares are done already')
+      potential_second_corners = []
+      tree_positions[0..(row - 1)].each_with_index do |r, i|
+        cols = r.select do |col|
+          col > column
+        end
+        cols.map { |c| potential_second_corners << [i, c] } # we end up with a bunch of coordinates or second corners
+      end
+
+      # once we have a second corner, we can compute the resulting square
+      potential_second_corners.map do |r2, c2|
+        row_diff = r2 - row
+        col_diff = c2 - column
+        r3 = r2 + col_diff
+        c3 = c2 - row_diff
+        r4 = r3 - row_diff
+        c4 = c3 - col_diff
+        square = [[row, column], [r2, c2], [r3, c3], [r4, c4]] # get rotated
+        square = nil if square.flatten.any?(&:negative?) # if the square is out of bond, we don't need it
+        square
+      end.compact
     end
 
     def valid_square?(positions)
