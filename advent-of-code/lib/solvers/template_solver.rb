@@ -3,7 +3,6 @@
 module Solvers
   # Template solver, to be copy pasted each day
   class TemplateSolver
-
     def initialize(endpoint: "template_endpoint", input: nil)
       parsed_input = input || Helpers::InputParser.new(endpoint:)
                                                   .parse_data
