@@ -8,7 +8,8 @@ module AdventOfCode2026
   class SolversDictionary
     SOLVER_CLASSES = {
       1 => ::Solvers::ContainerIdParser,
-      2 => ::Solvers::FarmerPathMeasurer
+      2 => ::Solvers::FarmerPathMeasurer,
+      3 => ::Solvers::SquareFinder
     }.freeze
 
     MAX_DAYS = SOLVER_CLASSES.count
