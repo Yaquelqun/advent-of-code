@@ -4,8 +4,8 @@ require "spec_helper"
 
 RSpec.describe Solvers::TemplateSolver do
   describe "#solve_part1" do
-    subject { described_class.new(endpoint:).solve_part1 }
-    let(:endpoint) { "template_input" }
+    subject { described_class.new(input:).solve_part1 }
+    let(:input) { 'template_input' }
 
     it "returns the right result" do
       expect(subject).to eql "done1"
@@ -13,8 +13,8 @@ RSpec.describe Solvers::TemplateSolver do
   end
 
   describe "#solve_part2" do
-    subject { described_class.new(endpoint:).solve_part2 }
-    let(:endpoint) { "template_input" }
+    subject { described_class.new(input:).solve_part2 }
+    let(:input) { 'template_input' }
 
     it "returns the right result" do
       expect(subject).to eql "done2"
