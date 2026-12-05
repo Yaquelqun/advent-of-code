@@ -8,7 +8,7 @@ RSpec.describe Solvers::MicrowaveButtonPusher do
     let(:input) { "[9] [*9] [/2] [1->9] [oct] [bksp]" }
 
     it "returns the right result" do
-      expect(subject).to eql "4268"
+      expect(subject).to eql 4268
     end
   end
 
