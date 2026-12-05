@@ -10,7 +10,8 @@ module AdventOfCode2026
       1 => ::Solvers::ContainerIdParser,
       2 => ::Solvers::FarmerPathMeasurer,
       3 => ::Solvers::SquareFinder,
-      4 => ::Solvers::PrinterOptimizer
+      4 => ::Solvers::PrinterOptimizer,
+      5 => ::Solvers::MicrowaveButtonPusher
     }.freeze
 
     MAX_DAYS = SOLVER_CLASSES.count
