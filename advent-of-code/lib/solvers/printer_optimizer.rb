@@ -12,7 +12,7 @@ module Solvers
     end
 
     def solve
-      puts "parts1: #{solve_part1}" # 7979 too high
+      puts "parts1: #{solve_part1}" # 7968 too high
       puts "parts2: #{solve_part2}"
     end
 
@@ -20,10 +20,13 @@ module Solvers
       max_size = barcodes.size
       current = 1
       barcodes.reduce(0) do |result, barcode|
+        puts "#############"
         puts "#{current}/#{max_size}"
         puts "testing barcode #{barcode}"
         current += 1
-        result + smallest_pattern_size(barcode)
+        to_add = smallest_pattern_size(barcode)
+        puts "smallest_barcode is of size #{to_add}"
+        result + to_add
       end
     end
 
@@ -35,51 +38,65 @@ module Solvers
 
     def smallest_pattern_size(barcode)
       char_list = build_char_list(barcode)
-      return 1 if char_list.size <= 1 # If we have only ? or only one char, then the pattern is that single char
+      if char_list.size <= 1 # If we have only ? or only one char, then the pattern is that single char
+        puts "pattern is trivial and answer is 1"
+        return 1
+      end
 
       # The shortest possible size for a pattern is the size of char_list
       # since a pattern has to include every letter at least once
       patterns = find_first_pattern(barcode, char_list)
       current_size = patterns.first.size
       until current_size > barcode.size # pattern can't be higher than the barcode
-        # puts "checking #{patterns.size} patterns for barcode #{barcode}, patterns of size #{patterns.first.size}"
-        return patterns.first.size if pattern_checks(patterns, barcode).any?
+        puts "checking #{patterns.size} patterns of size #{patterns.first.size}"
+        found_pattern, remaining_patterns = pattern_checks(patterns, barcode)
+        return patterns.first.size if found_pattern
 
         # puts "no luck"
-        patterns = expand_patterns(patterns, char_list)
+        patterns = expand_patterns(remaining_patterns, char_list, barcode)
         current_size += 1
       end
       raise "#{barcode} seems unsolvable for some reason"
     end
 
     def pattern_checks(patterns, barcode)
-      # puts "testing this list: #{patterns.inspect}"
-      patterns.map do |pattern|
-        Ractor.new(pattern, barcode) do |pattern, barcode|
-          barcode_size = barcode.size
-          pattern_size = pattern.size
-          pattern_count = (barcode_size / pattern_size.to_f).ceil
+      remaining_patterns = patterns.dup
+      patterns.each do |pattern|
+        # Optimization step: If the pattern doesn't event match the
+        # first n chars, we can discard it from the pattern list entirely
+        next remaining_patterns.delete(pattern) unless valid_pattern?(pattern, barcode[0..(pattern.size - 1)])
 
-          potential_match = (pattern * pattern_count)[0..(barcode_size - 1)]
-          # puts "testing #{potential_match.inspect} against #{barcode.inspect}"
-          winning_pattern, winning_index = potential_match.each_with_index.detect do |char, i|
-            barcode[i] != "?" && char != barcode[i]
-          end
-
-          if winning_pattern.nil?
-            # puts "winning_pattern for #{barcode.inspect}: #{potential_match.inspect} at #{winning_index}"
-            true
-          else
-            false
-          end
+        if valid_pattern?(pattern, barcode)
+          puts "winning_pattern for #{barcode.inspect}: #{pattern.inspect}"
+          return [true, remaining_patterns]
         end
-      end.map(&:value)
+      end
+      [false, remaining_patterns]
     end
 
-    def expand_patterns(patterns, char_list)
+    def valid_pattern?(pattern, barcode)
+      barcode_size = barcode.size
+      pattern_size = pattern.size
+      pattern_count = (barcode_size / pattern_size.to_f).ceil
+
+      potential_match = (pattern * pattern_count)[0..(barcode_size - 1)]
+
+      discrepancy, _winning_index = potential_match.each_with_index.detect do |char, i|
+        barcode[i] != "?" && char != barcode[i]
+      end
+
+      # discrepancy is nil if the pattern matches the barcode
+      !discrepancy
+    end
+
+    def expand_patterns(patterns, char_list, barcode)
       result = []
+      current_round_char = barcode[patterns.first.size]
+      puts "current_round_char is #{current_round_char.inspect}"
+      chars_to_add = current_round_char && current_round_char == "?" ? char_list : [current_round_char]
+      puts "chars to add are #{chars_to_add.inspect}"
       patterns.each do |pattern|
-        char_list.each do |new_char|
+        chars_to_add.each do |new_char|
           result << (pattern + [new_char])
         end
       end
@@ -92,7 +109,8 @@ module Solvers
       # If the first char is a ?, who knows what the start of the pattern is
       return char_list.dup.map { [_1] } if first_unknown.to_i.zero?
 
-      [barcode[0..(first_unknown - 1)]] # the pattern has to start with the first non ? letters
+      stop_index = [first_unknown - 1, char_list.size - 1].min
+      [barcode[0..stop_index]] # the pattern has to start with the first few non ? letters
     end
 
     def build_char_list(barcode)
