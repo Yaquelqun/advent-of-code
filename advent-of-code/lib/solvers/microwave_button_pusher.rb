@@ -5,9 +5,10 @@ module Solvers
   class MicrowaveButtonPusher
     attr_reader :buttons
 
-    def initialize(endpoint: "template_endpoint", input: nil)
+    def initialize(endpoint: "day_5", input: nil)
       parsed_input = input || Helpers::InputParser.new(endpoint:)
                                                   .parse_data
+                                                  .first
       @buttons = parsed_input.split
     end
 
@@ -37,8 +38,6 @@ module Solvers
 
         reachable_values += round_values.uniq
         reachable_values.uniq!.sort!
-        puts "end of round #{round_number}"
-        puts "currently reached_values #{reachable_values.inspect}"
 
         round_number += 1
       end

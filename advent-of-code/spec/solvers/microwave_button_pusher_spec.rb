@@ -17,7 +17,7 @@ RSpec.describe Solvers::MicrowaveButtonPusher do
     let(:input) { "template_input" }
 
     it "returns the right result" do
-      expect(subject).to eql "done2"
+      expect(subject).to eql 35_332_647
     end
   end
 end
