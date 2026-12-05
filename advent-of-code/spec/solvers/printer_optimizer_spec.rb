@@ -7,6 +7,7 @@ RSpec.describe Solvers::PrinterOptimizer do
     {
       ["rgbrgbrgbr"] => 3,
       ["?rv"] => 2,
+      ["v?g"] => 3,
       ["o??v???y"] => 5,
       ["??bg?v??"] => 4,
       ["??b?????"] => 1,
