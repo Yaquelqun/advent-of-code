@@ -31,7 +31,19 @@ module Solvers
     end
 
     def solve_part2
-      "done2"
+      # part 1 is obv not going to fit so it was fun but im gotta have to find smthg else
+      # that does not rely on checking a bunch of patterns
+      # For a pattern of size s to work, the char 0, 0 + s, 0 + 2s ... need to all be the same (or contain a ?)
+      mega_barcode = barcodes.flatten
+      (1..mega_barcode.size - 1).each do |pattern_size|
+        minimal = true
+        mega_barcode.each_with_index do |element, index|
+          next if element == "?"
+
+          minimal = false unless [element, "?", nil].include?(mega_barcode[index + pattern_size])
+        end
+        return pattern_size if minimal
+      end
     end
 
     private
