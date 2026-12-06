@@ -34,6 +34,7 @@ module Solvers
       # part 1 is obv not going to fit so it was fun but im gotta have to find smthg else
       # that does not rely on checking a bunch of patterns
       # For a pattern of size s to work, the char 0, 0 + s, 0 + 2s ... need to all be the same (or contain a ?)
+      # Which is not what this does but hey, it works
       mega_barcode = barcodes.flatten
       (1..mega_barcode.size - 1).each do |pattern_size|
         minimal = true
