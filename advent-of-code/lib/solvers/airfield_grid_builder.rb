@@ -3,10 +3,14 @@
 module Solvers
   # Template solver, to be copy pasted each day
   class AirfieldGridBuilder
+    attr_reader :airfield
+
     def initialize(endpoint: "day6", input: nil)
       parsed_input = input || Helpers::InputParser.new(endpoint:)
                                                   .parse_data
-      @steps = parsed_input
+      raw_links = parsed_input.map { _1.split("-") }
+                              .map { [_1.to_i, _2.split(",").map(&:to_i)] }
+      @airfield = ::Helpers::AirfieldGrid.new(raw_links)
     end
 
     def solve
@@ -15,6 +19,7 @@ module Solvers
     end
 
     def solve_part1
+      byebug
       "done1"
     end
 
