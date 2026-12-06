@@ -21,5 +21,13 @@ module Helpers
     def corners
       @corners ||= grid.select { _2.size == 2 }.keys
     end
+
+    def neighbours(light)
+      grid[light]
+    end
+
+    def common_neighbours(lights)
+      lights.map { grid[_1] }.reduce(&:&)
+    end
   end
 end
