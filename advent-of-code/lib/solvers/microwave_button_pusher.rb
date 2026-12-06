@@ -45,7 +45,22 @@ module Solvers
     end
 
     def solve_part2
-      "done2"
+      # Wanna try doing smthg different
+      buttons_to_push = buttons.map { Helpers::MicrowaveButton.new(button: _1) }
+      # each reachable value now has a list of button to press next to it
+      reachable_values = [0]
+      i = 0
+      until reachable_values[i].nil?
+        value = reachable_values[i]
+        buttons_to_push.each do |button|
+          new_value = button.push(value)
+          next if reachable_values.include?(new_value) || new_value.to_s.size > 4
+
+          reachable_values << new_value
+        end
+        i += 1
+      end
+      reachable_values.sum
     end
   end
 end

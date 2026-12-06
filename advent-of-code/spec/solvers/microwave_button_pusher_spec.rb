@@ -14,7 +14,7 @@ RSpec.describe Solvers::MicrowaveButtonPusher do
 
   describe "#solve_part2" do
     subject { described_class.new(input:).solve_part2 }
-    let(:input) { "template_input" }
+    let(:input) { "[9] [*9] [/2] [1->9] [oct] [bksp]" }
 
     it "returns the right result" do
       expect(subject).to eql 35_332_647
