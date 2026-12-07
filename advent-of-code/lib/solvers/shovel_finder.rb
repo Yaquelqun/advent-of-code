@@ -8,11 +8,15 @@ module Solvers
     def initialize(endpoint: "day_7", input: nil)
       parsed_input = input || Helpers::InputParser.new(endpoint:)
                                                   .parse_data
-      @objects = parsed_input.map { build_from_instruction(_1) }
-      @objects.each { _1.objects_repo = @objects }
-      # Part 2 special, because of betrayal, some objects are only mentionned as targets
+      build_objects(parsed_input)
+      # Part 2 special: because of betrayal, some objects are only mentionned as targets
       # so let's initialize them too
-      # orphan_objects
+      # object_names = @objects.map(&:name)
+      # objects.each do |lost_object|
+      #   related_objects_names = lost_object.related_object_names
+      #   next if related_objects_names - object_names == []
+      #   # I'm going to trust real hard again here that the input is not
+      # end
     end
 
     def solve
@@ -31,10 +35,24 @@ module Solvers
 
     private
 
+    # Funny enough, building objects that way means
+    # i have access to the resulting array while it's being created
+    # ain't that nice
+    def build_objects(instructions)
+      @objects = []
+      instructions.each { @objects << build_from_instruction(_1) }
+      @objects.uniq!
+      @objects.each { _1.objects_repo = @objects }
+    end
+
     def build_from_instruction(location_instruction)
       name, full_instruction = location_instruction.split("is").map(&:strip)
       instruction, options = generate_instruction(full_instruction)
-      Helpers::LostObject.new(name:, instruction:, options:)
+      if (existing_object = @objects.detect { _1.name == name })
+        existing_object.add_instruction(instruction, options)
+      else
+        Helpers::LostObject.new(name:, instruction:, options:)
+      end
     end
 
     def generate_instruction(full_instruction)
@@ -48,6 +66,9 @@ module Solvers
       when /between (?<first_point>\S*) and (?<second_point>\S*)/
         [:between, { first_point: Regexp.last_match(:first_point), second_point: Regexp.last_match(:second_point) }]
       end
+    end
+
+    def initialize_orphaned_objects
     end
   end
 end

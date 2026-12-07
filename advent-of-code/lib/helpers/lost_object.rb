@@ -2,20 +2,18 @@ module Helpers
   # Helper for day 7
   # Takes in a instruction and parses it to provide amongst other things a location
   class LostObject
-    attr_reader :name, :instruction, :options
-    attr_accessor :objects_repo
+    attr_reader :name
+    attr_accessor :objects_repo, :instructions
 
     def initialize(name:, instruction:, options:)
       @name = name
-      @instruction = instruction
-      @options = options
+      @instructions = [[instruction, options]]
     end
 
     def location
-      @location ||= begin
-        forward_attempt = send(instruction, **options)
-        forward_attempt.any? ? forward_attempt : backward_attempt
-      end
+      @location ||= instructions.map { |instruction, options| send(instruction, **options) }
+                                .compact
+                                .first
     end
 
     def related_object_names
@@ -24,6 +22,11 @@ module Helpers
         move_from: [options[:origin]],
         between: [options.values_at[first_point, second_point]]
       }[instruction]
+    end
+
+    def add_instruction(instruction, options)
+      instructions << [instruction, options]
+      self
     end
 
     private
