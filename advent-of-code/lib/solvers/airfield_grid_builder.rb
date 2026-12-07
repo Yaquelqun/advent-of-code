@@ -5,7 +5,7 @@ module Solvers
   class AirfieldGridBuilder
     attr_reader :airfield
 
-    def initialize(endpoint: "day6", input: nil)
+    def initialize(endpoint: "day_6", input: nil)
       parsed_input = input || Helpers::InputParser.new(endpoint:)
                                                   .parse_data
       raw_links = parsed_input.map { _1.split("-") }
@@ -29,7 +29,6 @@ module Solvers
       remaining_corners = airfield.corners - diagonal_array
 
       until (diagonal_array & remaining_corners).any?
-        puts diagonal_array.inspect
         current_point = diagonal_array.last
 
         # The - neighbour is to force the same "direction"
