@@ -35,6 +35,8 @@ module Helpers
 
     def move_from(origin:, x_distance:, x_operation:, y_distance:, y_operation:)
       origin_object = objects_repo.detect { _1.name == origin }
+      return [] if origin_object.nil?
+
       [origin_object.location.first.send(x_operation, x_distance),
        origin_object.location.last.send(y_operation, y_distance)]
     end

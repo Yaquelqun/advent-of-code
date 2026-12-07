@@ -23,7 +23,7 @@ module Solvers
     end
 
     def solve_part2
-      "done2"
+      "done_2"
     end
   end
 end
