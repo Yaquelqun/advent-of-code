@@ -9,14 +9,6 @@ module Solvers
       parsed_input = input || Helpers::InputParser.new(endpoint:)
                                                   .parse_data
       build_objects(parsed_input)
-      # Part 2 special: because of betrayal, some objects are only mentionned as targets
-      # so let's initialize them too
-      # object_names = @objects.map(&:name)
-      # objects.each do |lost_object|
-      #   related_objects_names = lost_object.related_object_names
-      #   next if related_objects_names - object_names == []
-      #   # I'm going to trust real hard again here that the input is not
-      # end
     end
 
     def solve
@@ -66,9 +58,6 @@ module Solvers
       when /between (?<first_point>\S*) and (?<second_point>\S*)/
         [:between, { first_point: Regexp.last_match(:first_point), second_point: Regexp.last_match(:second_point) }]
       end
-    end
-
-    def initialize_orphaned_objects
     end
   end
 end
