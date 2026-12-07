@@ -5,29 +5,28 @@ module Helpers
     attr_reader :name, :instruction, :options
     attr_accessor :objects_repo
 
-    def initialize(location_instruction)
-      @name, full_instruction = location_instruction.split("is").map(&:strip)
-      @instruction, @options = generate_instruction(full_instruction)
+    def initialize(name:, instruction:, options:)
+      @name = name
+      @instruction = instruction
+      @options = options
     end
 
     def location
-      @location ||= send(instruction, **options)
+      @location ||= begin
+        forward_attempt = send(instruction, **options)
+        forward_attempt.any? ? forward_attempt : backward_attempt
+      end
+    end
+
+    def related_object_names
+      @related_object_names ||= {
+        located_at: [],
+        move_from: [options[:origin]],
+        between: [options.values_at[first_point, second_point]]
+      }[instruction]
     end
 
     private
-
-    def generate_instruction(full_instruction)
-      case full_instruction
-      when /at (?<x>\d*),(?<y>\d*)/
-        [:located_at, { x: Regexp.last_match(:x).to_i, y: Regexp.last_match(:y).to_i }]
-      when /(?<x_operation>[+-])(?<x>\d*),(?<y_operation>[+-])(?<y>\d*) from (?<object_identifier>\S*)/
-        [:move_from, { origin: Regexp.last_match(:object_identifier),
-                       x_distance: Regexp.last_match(:x).to_i, x_operation: Regexp.last_match(:x_operation),
-                       y_distance: Regexp.last_match(:y).to_i, y_operation: Regexp.last_match(:y_operation) }]
-      when /between (?<first_point>\S*) and (?<second_point>\S*)/
-        [:between, { first_point: Regexp.last_match(:first_point), second_point: Regexp.last_match(:second_point) }]
-      end
-    end
 
     def located_at(x:, y:)
       [x, y]
@@ -35,7 +34,6 @@ module Helpers
 
     def move_from(origin:, x_distance:, x_operation:, y_distance:, y_operation:)
       origin_object = objects_repo.detect { _1.name == origin }
-      return [] if origin_object.nil?
 
       [origin_object.location.first.send(x_operation, x_distance),
        origin_object.location.last.send(y_operation, y_distance)]
