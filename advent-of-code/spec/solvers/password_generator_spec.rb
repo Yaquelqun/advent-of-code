@@ -8,7 +8,7 @@ RSpec.describe Solvers::PasswordGenerator do
     let(:endpoint) { "day_8_test" }
 
     it "returns the right result" do
-      expect(subject).to eql "done1"
+      expect(subject).to eql "dceacbed"
     end
   end
 
