@@ -13,12 +13,13 @@ RSpec.describe Solvers::ShovelFinder do
   end
 
   describe "#solve_part2" do
-    subject { described_class.new(endpoint:).solve_part2 }
+    subject { described_class.new(endpoint:).solve_part2('SHOVEL') }
     let(:endpoint) { "day_7_test" }
 
-    # untestable as the test input does not contain X
-    xit "returns the right result" do
-      expect(subject).to eql "done2"
+    # We don't have a X in the test data, but we do have shovel
+    # and i'm using a new method with z3 soooo
+    it "returns the right result" do
+      expect(subject).to eql "10185,13797"
     end
   end
 end

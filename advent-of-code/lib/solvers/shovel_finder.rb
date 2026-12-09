@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require 'z3'
 
 module Solvers
   # Template solver, to be copy pasted each day
@@ -13,7 +14,7 @@ module Solvers
 
     def solve
       puts "parts1: #{solve_part1}" # 15512,14274
-      puts "parts2: #{solve_part2}"
+      puts "parts2: #{solve_part2('X')}"
     end
 
     # Hopefully everything can be wrapped in the location object
@@ -21,8 +22,20 @@ module Solvers
       objects.detect { _1.name == "SHOVEL" }.location.join ","
     end
 
-    def solve_part2
-      "done_2"
+    def solve_part2(object)
+      # Take all the button
+      # generate a solver
+      # make each button add their assertion into the generated solver
+      # check solver.satisfiable, raise if not
+      # get the value for X
+
+      solver = Z3::Solver.new
+      objects.each { _1.add_z3_assertions(solver) }
+      raise "oh no" unless solver.satisfiable?
+
+      solver.check
+      model = solver.model
+      [model[Z3.Real("#{object}_x")], model[Z3.Real("#{object}_y")]].join(",")
     end
 
     private
