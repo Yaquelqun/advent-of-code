@@ -13,7 +13,8 @@ module AdventOfCode2026
       4 => ::Solvers::PrinterOptimizer,
       5 => ::Solvers::MicrowaveButtonPusher,
       6 => ::Solvers::AirfieldGridBuilder,
-      7 => ::Solvers::ShovelFinder
+      7 => ::Solvers::ShovelFinder,
+      8 => ::Solvers::PasswordGenerator
     }.freeze
 
     MAX_DAYS = SOLVER_CLASSES.count
