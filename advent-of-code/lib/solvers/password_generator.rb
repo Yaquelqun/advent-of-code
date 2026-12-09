@@ -21,6 +21,8 @@ module Solvers
       puts "parts2: #{solve_part2}"
     end
 
+    # Go forward method, generate each round until we've covered the
+    # password like the example does
     def solve_part1
       generated_password = seed
       p_start = password_start
@@ -28,7 +30,7 @@ module Solvers
 
       round = 1
       until generated_password.length >= p_end
-        puts "#{p_end - generated_password.length} chars to go"
+        # puts "#{p_end - generated_password.length} chars to go"
         generated_password += generated_password.first(round).reverse
         generated_password.shift
         p_start -= 1
@@ -57,8 +59,8 @@ module Solvers
     #    ^^^^    vvvv
     # abcdeacbedccaed
     # From this example, we know that the last d of step4 comes from the position 4 in the password,
-    # the e comes from the position 5, the a from position 6 etc
-    # that a that comes from position 6 was generated in the round 1 so we know that it's the first letter of the password and can return 1
+    # the e before it comes from the position 5, the a from position 6 etc
+    # that a that comes from position 6 was generated in the round 1 so we know that it's the first letter of the password and can return a
     def password_char(position)
       # puts "looking for position #{position}"
       if seed[position]
@@ -67,7 +69,7 @@ module Solvers
         return seed[position] 
       end
       round_number, round_last_position = round_info(position)
-      origin_position = round_number + (round_last_position - position) - 1
+      origin_position = round_number + (round_last_position - position) - 1 # that -1 fucker
       password_char(origin_position)
     end
 
