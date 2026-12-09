@@ -20,7 +20,7 @@ module Solvers
 
     # Here's the pitch, we start for a corner in a diagonal array
     # get the 2 neighbours
-    # get the only other node neighbouring those 2 outside of
+    # get the only other node neighbouring those 2 outside of an already visited point
     # at that point we've done one step on the diagonal and add that node to the diagonal array
     # we continue until we hit another corner
     # at that point the center is the value in middle of the array
